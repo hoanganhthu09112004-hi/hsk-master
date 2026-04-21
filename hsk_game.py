@@ -173,7 +173,8 @@ def evaluate_answer(user_ans, task, vocab_ref):
             new_level = min(vocab_ref.get("level", 0) + 1, 8) 
             vocab_ref["level"] = new_level
             vocab_ref["next_review"] = (datetime.now() + timedelta(hours=SRS_INTERVALS.get(new_level, 4320))).isoformat()
-            gs["feedback_html"] = f"✅ **Chuẩn!** Hẹn gặp lại vào: **{get_plant_status(new_level, vocab_ref['next_review'])[0]}**"
+            status_msg, icon, _ = get_plant_status(new_level, vocab_ref["next_review"])
+            gs["feedback_html"] = f"✅ **Chuẩn!** Hẹn gặp lại vào: **{status_msg}** {icon}"
     else:
         if task_type.startswith("learn_"):
             gs["feedback_html"] = f"❌ **Sai rồi!** Đáp án đúng: **{correct_ans}**"; new_task = task.copy()
@@ -223,7 +224,6 @@ with st.sidebar:
 
 # --- 4. KHU VỰC HIỂN THỊ CHÍNH ---
 
-# 4.1 TRANG CHỦ
 if st.session_state.app_data["current_page"] == "Trang Chủ":
     st.markdown("<h2 style='color: #00a28f;'>Mục Tiêu & Lộ Trình</h2>", unsafe_allow_html=True)
     now = datetime.now()
@@ -254,7 +254,6 @@ if st.session_state.app_data["current_page"] == "Trang Chủ":
                         if st.button(f"Ôn {due} từ", key=f"b_{f}_{l}"): start_mixed_session(l_vocab)
                     else: st.markdown("✅ Hoàn thành")
 
-# 4.2 ÔN TẬP TỰ DO
 elif st.session_state.app_data["current_page"] == "Ôn Tập Tự Do":
     st.markdown("<h2 style='color: #00a28f;'>🏆 Ôn Tập Tự Do (Level 1+)</h2>", unsafe_allow_html=True)
     eligible_words = [w for w in all_vocab if w.get("level", 0) >= 1]
@@ -275,7 +274,6 @@ elif st.session_state.app_data["current_page"] == "Ôn Tập Tự Do":
                 st.session_state.app_data["game_state"].update({"current_round": 1, "current_index": 0, "current_tasks": tasks, "show_answer": False, "feedback_html": "", "learning_progress": {}})
                 change_page("Đang Học"); st.rerun()
 
-# 4.3 THÊM TỪ
 elif st.session_state.app_data["current_page"] == "Thêm Từ":
     st.markdown("<h2 style='color: #00a28f;'>Gieo Hạt Giống Mới</h2>", unsafe_allow_html=True)
     c1, c2 = st.columns(2)
@@ -286,7 +284,7 @@ elif st.session_state.app_data["current_page"] == "Thêm Từ":
     if st.button("🌱 Trồng Vào Vườn", use_container_width=True):
         if v_in and f_in and l_in: add_new_words(v_in, f_in, l_in); change_page("Trang Chủ"); st.rerun()
 
-# 4.4 THỐNG KÊ (QUẢN LÝ THƯ MỤC VỚI GIAO DIỆN PHỤC HỒI)
+# CẢNH BÁO: ĐÂY CHÍNH LÀ ĐOẠN CODE PHỤC HỒI GIAO DIỆN SIÊU ĐẸP CHO CẬU! ĐỪNG SỬA NHA 🥺
 elif st.session_state.app_data["current_page"] == "Thống Kê":
     st.markdown(f"<h2 style='color: #00a28f;'>Thư Viện Từ Vựng ({len(all_vocab)} từ)</h2>", unsafe_allow_html=True)
     for f in sorted(set([w.get('folder', 'HSK Chung') for w in all_vocab])):
@@ -297,7 +295,10 @@ elif st.session_state.app_data["current_page"] == "Thống Kê":
                 for i in [w for w in f_v if w.get('lesson') == l]:
                     t, icon, b = get_plant_status(i.get("level", 0), i.get("next_review", datetime.now().isoformat()))
                     
-                    # PHỤC HỒI LẠI GIAO DIỆN XỊN XÒ BỊ MẤT Ở ĐÂY 👇
+                    # Tách Mẹo nhớ ra một chuỗi HTML an toàn để tránh lỗi Python 3.9
+                    note_str = i.get('note', '')
+                    note_html = f"<div style='font-size: 0.9rem; color: #7a8b9a;'><span style='color:#ffc800'>💡</span> {note_str}</div>" if note_str else ""
+                    
                     st.markdown(f"""
                     <div style='background-color: white; border: 1px solid #e1e5e8; border-radius: 12px; margin-bottom: 12px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.02);'>
                         <div>
@@ -306,7 +307,7 @@ elif st.session_state.app_data["current_page"] == "Thống Kê":
                                 <span style='font-size: 1.1rem; font-weight: bold; color: #ffc800;'>{i.get('pinyin', '')}</span>
                             </div>
                             <div style='font-size: 1.1rem; color: #00a28f; margin-bottom: 6px;'>{i['vn']}</div>
-                            {f"<div style='font-size: 0.9rem; color: #7a8b9a;'><span style='color:#ffc800'>💡</span> {i.get('note', '')}</div>" if i.get('note') else ""}
+                            {note_html}
                         </div>
                         <div style='display: flex; flex-direction: column; align-items: flex-end; gap: 8px;'>
                             <div style='font-size: 1.1rem; font-weight: bold; color: #2b3b4c;'>{icon}</div>
@@ -315,7 +316,6 @@ elif st.session_state.app_data["current_page"] == "Thống Kê":
                     </div>
                     """, unsafe_allow_html=True)
 
-# 4.5 CÀI ĐẶT
 elif st.session_state.app_data["current_page"] == "Cài Đặt":
     st.markdown("<h2 style='color: #00a28f;'>⚙️ Cài Đặt & Đồng Bộ</h2>", unsafe_allow_html=True)
     col_exp, col_imp = st.columns(2)
@@ -332,8 +332,10 @@ elif st.session_state.app_data["current_page"] == "Cài Đặt":
     words = st.multiselect("Xóa từ:", options=[item['cn'] for item in all_vocab])
     if st.button("Xóa từ đã chọn"):
         if words: st.session_state.app_data["vocab"] = [i for i in all_vocab if i['cn'] not in words]; save_data(st.session_state.app_data); st.rerun()
+    st.write("---")
+    if st.checkbox("Xóa sạch dữ liệu") and st.button("💣 RESET TẤT CẢ", type="primary"):
+        st.session_state.app_data["vocab"] = []; save_data(st.session_state.app_data); st.rerun()
 
-# 4.6 MÀN HÌNH ĐANG HỌC
 elif st.session_state.app_data["current_page"] == "Đang Học":
     if gs["current_round"] == 1:
         st.markdown("<h2 style='text-align: center; color: #00a28f;'>💦 Đang Tưới Cây</h2>", unsafe_allow_html=True)
@@ -352,16 +354,17 @@ elif st.session_state.app_data["current_page"] == "Đang Học":
             else:
                 tt = task["task_type"]
                 if tt == "flashcard":
-                    note_html = ""
-                    if v_ref.get('note'):
-                        note_html = f"<div style='background-color: #e8f5e9; padding: 10px; border-radius: 8px; margin-top: 15px; color: #00a28f; font-style: italic;'>💡 Mẹo nhớ: {v_ref['note']}</div>"
+                    
+                    note_str_learn = v_ref.get('note', '')
+                    note_html_learn = f"<div style='background-color: #e8f5e9; padding: 10px; border-radius: 8px; margin-top: 15px; color: #00a28f; font-style: italic;'>💡 Mẹo nhớ: {note_str_learn}</div>" if note_str_learn else ""
+                    
                     st.markdown("<div style='text-align:center; margin-bottom: 10px;'><span class='badge-ready-learn'>HỌC TỪ MỚI</span></div>", unsafe_allow_html=True)
                     st.markdown(f"""
                     <div style='background-color:white; border:3px solid #00a28f; border-radius:16px; padding:30px 20px; text-align:center; margin-bottom:20px; box-shadow:0 4px 12px rgba(0,0,0,0.05);'>
                         <h1 style='font-size: 5rem; color: #2b3b4c !important; margin-bottom: 0;'>{v_ref['cn']}</h1>
                         <div style='font-size: 1.8rem; color: #ffc800; margin-bottom: 10px; font-weight: bold;'>{v_ref.get('pinyin', '')}</div>
                         <h3 style='color: #5a6b7c !important;'>Nghĩa là: <span style='color: #00a28f;'>{v_ref['vn']}</span></h3>
-                        {note_html}
+                        {note_html_learn}
                     </div>
                     """, unsafe_allow_html=True)
                     if st.button("MÌNH ĐÃ NHỚ! 🧠", type="primary"):
@@ -394,6 +397,10 @@ elif st.session_state.app_data["current_page"] == "Đang Học":
         if st.button("🔙 VỀ TRANG CHỦ", use_container_width=True):
             gs["current_round"]=0; gs["current_index"]=0; change_page("Trang Chủ"); save_current_state(); st.rerun()
 
-# --- 5. AUTO-FOCUS ---
+# --- 5. AUTO-FOCUS VÀ NHẤN ENTER ĐỂ TIẾP TỤC ---
 if not gs.get("show_answer", False):
+    # Focus vào ô nhập chữ (Typing)
     components.html(f"<script id='focus-script-{time.time()}'>setTimeout(function(){{const i=window.parent.document.querySelectorAll('input[type=\"text\"]');if(i.length>0)i[i.length-1].focus();}},150);</script>", height=0, width=0)
+else:
+    # MỚI: Tự động Focus vào nút màu vàng (TIẾP TỤC) để người dùng gõ phím Enter là qua câu luôn
+    components.html(f"<script id='focus-btn-{time.time()}'>setTimeout(function(){{const b=window.parent.document.querySelectorAll('button[kind=\"primary\"]');if(b.length>0)b[b.length-1].focus();}},150);</script>", height=0, width=0)
