@@ -1,0 +1,404 @@
+{
+    "vocab": [
+        {
+            "cn": "旅游",
+            "pinyin": "lǚ yóu",
+            "vn": "Du lịch",
+            "note": "Đi du lịch, du ngoạn thường gắn liền với việc đi tắm biển, ngắm sông nước (氵).",
+            "folder": "HSK 2",
+            "lesson": "Bài 1",
+            "level": 0,
+            "next_review": "2026-04-21T13:23:03.766775"
+        },
+        {
+            "cn": "运动",
+            "pinyin": "yùn dòng",
+            "vn": "Vận động, thể thao",
+            "note": "Phải bước đi (辶) và dùng tới sức lực (力) thì mới gọi là vận động.",
+            "folder": "HSK 2",
+            "lesson": "Bài 1",
+            "level": 0,
+            "next_review": "2026-04-21T13:23:03.766775"
+        },
+        {
+            "cn": "眼睛",
+            "pinyin": "yǎn jing",
+            "vn": "Mắt",
+            "note": "Chữ Mục (目) hình dáng giống y hệt một con mắt dựng dọc.",
+            "folder": "HSK 2",
+            "lesson": "Bài 1",
+            "level": 0,
+            "next_review": "2026-04-21T13:23:03.766775"
+        },
+        {
+            "cn": "觉得",
+            "pinyin": "jué de",
+            "vn": "Cảm thấy, nghĩ rằng",
+            "note": "Cảm giác, nhận thức của con người thường bắt đầu từ những gì chúng ta nhìn thấy (见).",
+            "folder": "HSK 2",
+            "lesson": "Bài 1",
+            "level": 0,
+            "next_review": "2026-04-21T13:23:03.766775"
+        },
+        {
+            "cn": "最",
+            "pinyin": "zuì",
+            "vn": "Nhất",
+            "note": "Bị mặt trời (日) chiếu thẳng vào tai (耳) lặp đi lặp lại (又) là điều khó chịu NHẤT.",
+            "folder": "HSK 2",
+            "lesson": "Bài 1",
+            "level": 0,
+            "next_review": "2026-04-21T13:23:03.766775"
+        },
+        {
+            "cn": "它",
+            "pinyin": "tā",
+            "vn": "Nó (chỉ vật/động vật)",
+            "note": "Đồ vật/con vật thường được cất giữ hoặc nuôi dưỡng dưới mái nhà (宀).",
+            "folder": "HSK 2",
+            "lesson": "Bài 1",
+            "level": 0,
+            "next_review": "2026-04-21T13:23:03.766775"
+        },
+        {
+            "cn": "为什么",
+            "pinyin": "wèi shén me",
+            "vn": "Tại sao",
+            "note": "Chỉ có con người (亻) mới hay thắc mắc và đi hỏi \"Tại sao?\".",
+            "folder": "HSK 2",
+            "lesson": "Bài 1",
+            "level": 0,
+            "next_review": "2026-04-21T13:23:03.766775"
+        },
+        {
+            "cn": "新",
+            "pinyin": "xīn",
+            "vn": "Mới",
+            "note": "Dùng cái rìu (斤) đẽo gọt, chặt gãy cái cũ để tạo ra một món đồ hoàn toàn MỚI.",
+            "folder": "HSK 2",
+            "lesson": "Bài 1",
+            "level": 0,
+            "next_review": "2026-04-21T13:23:03.766775"
+        },
+        {
+            "cn": "也",
+            "pinyin": "yě",
+            "vn": "Cũng",
+            "note": "Hình dáng chữ giống như một cái móc hoặc ngã rẽ.",
+            "folder": "HSK 2",
+            "lesson": "Bài 1",
+            "level": 1,
+            "next_review": "2026-04-21T17:23:46.835508"
+        },
+        {
+            "cn": "要",
+            "pinyin": "yào",
+            "vn": "Muốn, cần, phải",
+            "note": "Phụ nữ (女) là những người rất quan trọng (yếu nhân) và thường hay CẦN / MUỐN mua sắm.",
+            "folder": "HSK 2",
+            "lesson": "Bài 1",
+            "level": 0,
+            "next_review": "2026-04-21T13:23:03.766775"
+        },
+        {
+            "cn": "一起",
+            "pinyin": "yì qǐ",
+            "vn": "Cùng nhau",
+            "note": "Một (一) nhóm người cùng nhau bước đi (走) để bắt đầu một hành trình.",
+            "folder": "HSK 2",
+            "lesson": "Bài 1",
+            "level": 0,
+            "next_review": "2026-04-21T13:23:03.766775"
+        },
+        {
+            "cn": "踢足球",
+            "pinyin": "tī zú qiú",
+            "vn": "Đá bóng",
+            "note": "Phải dùng chân (𧾷) để đá quả bóng quý như ngọc (王).",
+            "folder": "HSK 2",
+            "lesson": "Bài 1",
+            "level": 0,
+            "next_review": "2026-04-21T13:23:03.766775"
+        },
+        {
+            "cn": "只猫",
+            "pinyin": "zhī māo",
+            "vn": "Con mèo",
+            "note": "Con vật (犭) hay dùng miệng (口) kêu meo meo.",
+            "folder": "HSK 2",
+            "lesson": "Bài 1",
+            "level": 0,
+            "next_review": "2026-04-21T13:23:03.766775"
+        },
+        {
+            "cn": "生病",
+            "pinyin": "shēng bìng",
+            "vn": "Ốm, bị bệnh",
+            "note": "Cứ thấy bộ Nạch (疒) (hình chiếc giường có người nằm ốm) thì chắc chắn liên quan đến bệnh tật.",
+            "folder": "HSK 2",
+            "lesson": "Bài 2",
+            "level": 0,
+            "next_review": "2026-04-21T13:28:15.117677"
+        },
+        {
+            "cn": "每",
+            "pinyin": "měi",
+            "vn": "Mỗi",
+            "note": "Mỗi (每) người mẹ (母) đều tần tảo chăm sóc con cái.",
+            "folder": "HSK 2",
+            "lesson": "Bài 2",
+            "level": 0,
+            "next_review": "2026-04-21T13:28:15.117677"
+        },
+        {
+            "cn": "早上",
+            "pinyin": "zǎo shang",
+            "vn": "Buổi sáng",
+            "note": "Mặt trời (日) vừa ló dạng nhô lên khỏi ngọn tháp (十) báo hiệu buổi sáng.",
+            "folder": "HSK 2",
+            "lesson": "Bài 2",
+            "level": 0,
+            "next_review": "2026-04-21T13:28:15.117677"
+        },
+        {
+            "cn": "跑步",
+            "pinyin": "pǎo bù",
+            "vn": "Chạy bộ",
+            "note": "Muốn chạy (跑) thì hành động đầu tiên là phải nhấc cái chân (𧾷) lên.",
+            "folder": "HSK 2",
+            "lesson": "Bài 2",
+            "level": 0,
+            "next_review": "2026-04-21T13:28:15.117677"
+        },
+        {
+            "cn": "起床",
+            "pinyin": "qǐ chuáng",
+            "vn": "Ngủ dậy",
+            "note": "Thức dậy là hành động bước đi (走) rời khỏi chiếc giường làm bằng gỗ (木).",
+            "folder": "HSK 2",
+            "lesson": "Bài 2",
+            "level": 0,
+            "next_review": "2026-04-21T13:28:15.117677"
+        },
+        {
+            "cn": "药",
+            "pinyin": "yào",
+            "vn": "Thuốc",
+            "note": "Ngày xưa đông y chữa bệnh bằng thảo dược (艹 - cây cỏ).",
+            "folder": "HSK 2",
+            "lesson": "Bài 2",
+            "level": 0,
+            "next_review": "2026-04-21T13:28:15.117677"
+        },
+        {
+            "cn": "身体",
+            "pinyin": "shēn tǐ",
+            "vn": "Cơ thể, sức khỏe",
+            "note": "Thân thể khỏe mạnh chính là gốc rễ, vốn liếng (本) quý giá nhất của con người (亻).",
+            "folder": "HSK 2",
+            "lesson": "Bài 2",
+            "level": 0,
+            "next_review": "2026-04-21T13:28:15.117677"
+        },
+        {
+            "cn": "出院",
+            "pinyin": "chū yuàn",
+            "vn": "Xuất viện",
+            "note": "Bệnh viện có tường bao quanh (阝). Xuất viện là đi ra (出) khỏi bức tường đó.",
+            "folder": "HSK 2",
+            "lesson": "Bài 2",
+            "level": 0,
+            "next_review": "2026-04-21T13:28:15.117677"
+        },
+        {
+            "cn": "高",
+            "pinyin": "gāo",
+            "vn": "Cao",
+            "note": "Hình dáng chữ trông y hệt như một tòa tháp cao tầng có mái che và cửa sổ.",
+            "folder": "HSK 2",
+            "lesson": "Bài 2",
+            "level": 0,
+            "next_review": "2026-04-21T13:28:15.117677"
+        },
+        {
+            "cn": "米",
+            "pinyin": "mǐ",
+            "vn": "Mét / Gạo",
+            "note": "Hình ảnh những bông lúa trĩu hạt. Mượn âm để dịch từ \"Mét\" (meter).",
+            "folder": "HSK 2",
+            "lesson": "Bài 2",
+            "level": 0,
+            "next_review": "2026-04-21T13:28:15.117677"
+        },
+        {
+            "cn": "知道",
+            "pinyin": "zhī dào",
+            "vn": "Biết",
+            "note": "Lời nói truyền từ miệng (口) bay nhanh như mũi tên (矢) để ai cũng biết.",
+            "folder": "HSK 2",
+            "lesson": "Bài 2",
+            "level": 0,
+            "next_review": "2026-04-21T13:28:15.117677"
+        },
+        {
+            "cn": "休息",
+            "pinyin": "xiū xi",
+            "vn": "Nghỉ ngơi",
+            "note": "Người (亻) làm lụng mệt mỏi thì ra tựa lưng vào gốc cây (木) để nghỉ ngơi.",
+            "folder": "HSK 2",
+            "lesson": "Bài 2",
+            "level": 0,
+            "next_review": "2026-04-21T13:28:15.117677"
+        },
+        {
+            "cn": "忙",
+            "pinyin": "máng",
+            "vn": "Bận rộn",
+            "note": "Bận rộn đến mức tâm trí (忄) kiệt quệ mệt mỏi như muốn chết (亡) đi vậy.",
+            "folder": "HSK 2",
+            "lesson": "Bài 2",
+            "level": 0,
+            "next_review": "2026-04-21T13:28:15.117677"
+        },
+        {
+            "cn": "时间",
+            "pinyin": "shí jiān",
+            "vn": "Thời gian",
+            "note": "Ngày xưa nhìn ánh mặt trời (日) chiếu rọi qua khe cửa (门) để đoán biết thời gian.",
+            "folder": "HSK 2",
+            "lesson": "Bài 2",
+            "level": 0,
+            "next_review": "2026-04-21T13:28:15.117677"
+        }
+    ],
+    "wrong_counts": {
+        "手表": {
+            "vn": "đồng hồ đeo tay",
+            "count": 1
+        },
+        "要": {
+            "vn": "muốn, cần, phải",
+            "count": 1
+        },
+        "忙": {
+            "vn": "bận rộn",
+            "count": 1
+        }
+    },
+    "game_state": {
+        "current_round": 1,
+        "current_index": 9,
+        "current_tasks": [
+            {
+                "cn": "踢足球",
+                "task_type": "flashcard"
+            },
+            {
+                "cn": "踢足球",
+                "task_type": "learn_mc_cn",
+                "choices": [
+                    "为什么",
+                    "踢足球",
+                    "要",
+                    "一起"
+                ]
+            },
+            {
+                "cn": "踢足球",
+                "task_type": "learn_mc_vn",
+                "choices": [
+                    "Mắt",
+                    "Đá bóng",
+                    "Vận động, thể thao",
+                    "Con mèo"
+                ]
+            },
+            {
+                "cn": "踢足球",
+                "task_type": "learn_type_cn"
+            },
+            {
+                "cn": "也",
+                "task_type": "flashcard"
+            },
+            {
+                "cn": "也",
+                "task_type": "learn_mc_cn",
+                "choices": [
+                    "为什么",
+                    "一起",
+                    "也",
+                    "它"
+                ]
+            },
+            {
+                "cn": "也",
+                "task_type": "learn_type_cn"
+            },
+            {
+                "cn": "也",
+                "task_type": "learn_mc_vn",
+                "choices": [
+                    "Cùng nhau",
+                    "Cũng",
+                    "Du lịch",
+                    "Mắt"
+                ]
+            },
+            {
+                "cn": "为什么",
+                "task_type": "flashcard"
+            },
+            {
+                "cn": "为什么",
+                "task_type": "learn_type_cn"
+            },
+            {
+                "cn": "为什么",
+                "task_type": "learn_mc_vn",
+                "choices": [
+                    "Vận động, thể thao",
+                    "Tại sao",
+                    "Nhất",
+                    "Cùng nhau"
+                ]
+            },
+            {
+                "cn": "为什么",
+                "task_type": "learn_mc_cn",
+                "choices": [
+                    "要",
+                    "为什么",
+                    "觉得",
+                    "也"
+                ]
+            },
+            {
+                "cn": "要",
+                "task_type": "flashcard"
+            },
+            {
+                "cn": "它",
+                "task_type": "flashcard"
+            },
+            {
+                "cn": "踢足球",
+                "task_type": "learn_type_cn"
+            }
+        ],
+        "show_answer": false,
+        "feedback_html": "✅ **Chính xác!**",
+        "learning_progress": {
+            "踢足球": [
+                "learn_mc_cn",
+                "learn_mc_vn"
+            ],
+            "也": [
+                "learn_mc_cn",
+                "learn_type_cn",
+                "learn_mc_vn"
+            ]
+        }
+    },
+    "current_page": "Thống Kê"
+}
