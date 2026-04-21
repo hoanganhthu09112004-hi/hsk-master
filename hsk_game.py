@@ -44,7 +44,6 @@ def load_data():
                 }
             if "current_page" not in data: data["current_page"] = "Trang Chủ"
             
-            # Cập nhật cấu trúc dữ liệu mới cho các từ cũ
             for item in data.get("vocab", []):
                 if "folder" not in item: item["folder"] = "HSK Chung"
                 if "lesson" not in item: item["lesson"] = "Chưa phân loại"
@@ -89,10 +88,12 @@ st.markdown("""
     button[kind="primary"]:active { box-shadow: none; transform: translateY(5px); }
     .stForm, .stTextArea { background-color: #ffffff; border: 2px solid #e1e5e8; border-radius: 16px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
     .stTextInput > div > div > input { color: var(--text-dark) !important; font-size: 1.4rem; background-color: #f0f2f5; border: 2px solid #e1e5e8; border-radius: 12px; text-align: center; font-weight: bold; }
-    .stTextInput > div > div > input:focus { border-color: var(--header-bg); box-shadow: 0 0 0 1px var(--header-bg); }
     .stProgress > div > div > div > div { background-color: var(--header-bg); }
-    .badge-ready-learn { background-color: #e1e5e8; color: #5a6b7c; padding: 4px 8px; border-radius: 8px; font-size: 0.8rem; font-weight: bold;}
-    .badge-ready-review { background-color: #ffc800; color: #2b3b4c; padding: 4px 8px; border-radius: 8px; font-size: 0.8rem; font-weight: bold;}
+    
+    .badge-ready-learn { background-color: #e1e5e8; color: #5a6b7c; padding: 6px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: bold;}
+    .badge-ready-review { background-color: #ffc800; color: #2b3b4c; padding: 6px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: bold;}
+    .badge-waiting { background-color: #f0f2f5; color: #5a6b7c; padding: 6px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: bold;}
+    
     .mc-btn > button {
         background-color: white !important; color: var(--header-bg) !important; border: 2px solid var(--header-bg) !important;
         border-radius: 12px; font-size: 1.1rem; padding: 12px; box-shadow: none; width: 100%; font-weight: bold;
@@ -135,29 +136,20 @@ def add_new_words(raw_text, folder_name, lesson_name):
     added_count = 0
     existing_cn = [item['cn'] for item in st.session_state.app_data["vocab"]]
     now_iso = datetime.now().isoformat()
-    
     for line in lines:
         if not line.strip(): continue
-        # Tự động nhận diện dấu gạch đứng | hoặc dấu gạch ngang -
         parts = [p.strip() for p in line.split('|')]
         if len(parts) == 1: parts = [p.strip() for p in line.split('-')]
-        
         if len(parts) >= 2:
             cn = parts[0]
             if len(parts) >= 4: pinyin, vn, note = parts[1], parts[2], parts[3]
             elif len(parts) == 3: pinyin, vn, note = parts[1], parts[2], ""
             else: pinyin, vn, note = "", parts[1], ""
-            
             if cn and vn and (cn not in existing_cn):
-                st.session_state.app_data["vocab"].append({
-                    "cn": cn, "pinyin": pinyin, "vn": vn, "note": note, 
-                    "folder": folder_name, "lesson": lesson_name, "level": 0, "next_review": now_iso
-                })
+                st.session_state.app_data["vocab"].append({"cn": cn, "pinyin": pinyin, "vn": vn, "note": note, "folder": folder_name, "lesson": lesson_name, "level": 0, "next_review": now_iso})
                 existing_cn.append(cn)
                 added_count += 1
-                
-    if added_count > 0:
-        save_data(st.session_state.app_data); st.success(f"🌱 Đã trồng xong {added_count} hạt giống!")
+    if added_count > 0: save_data(st.session_state.app_data); st.success(f"🌱 Đã trồng xong {added_count} hạt giống!")
 
 def evaluate_answer(user_ans, task, vocab_ref):
     correct_ans = vocab_ref['vn'] if "vn" in task["task_type"] else vocab_ref['cn']
@@ -175,7 +167,7 @@ def evaluate_answer(user_ans, task, vocab_ref):
             if len(gs["learning_progress"][word_cn]) >= 3:
                 vocab_ref["level"] = 1
                 vocab_ref["next_review"] = (datetime.now() + timedelta(hours=SRS_INTERVALS[1])).isoformat()
-                st.toast(f"🎉 Thuộc rùi! '{word_cn}' đã lên Cây non!", icon="🌟")
+                st.toast(f"🎉 Xuất sắc! Từ '{word_cn}' đã mọc thành Cây non!", icon="🌟")
             gs["feedback_html"] = f"✅ **Chính xác!**"
         elif task_type.startswith("review"):
             new_level = min(vocab_ref.get("level", 0) + 1, 8) 
@@ -192,22 +184,31 @@ def evaluate_answer(user_ans, task, vocab_ref):
             gs["feedback_html"] = f"❌ **Quên rùi!** Đáp án đúng: **{correct_ans}** (Hạ cấp)"; new_task = task.copy()
             if "choices" in new_task: new_task["choices"] = get_mc_choices(correct_ans, "vn" if "vn" in task_type else "cn")
             gs["current_tasks"].append(new_task)
-            
     gs["show_answer"] = True; save_current_state()
 
 def change_page(page_name):
     st.session_state.app_data["current_page"] = page_name
     save_data(st.session_state.app_data)
 
-# --- 3. SIDEBAR ---
+# --- 3. SIDEBAR (THANH THEO DÕI TIẾN ĐỘ) ---
 with st.sidebar:
-    st.markdown("<h2 style='text-align: center; color: #00a28f;'>🌸 HSK MASTER</h2>", unsafe_allow_html=True)
+    st.markdown("<h2 style='text-align: center; color: #00a28f; margin-bottom: 0;'>🌸 HSK MASTER</h2>", unsafe_allow_html=True)
+    st.write("---")
+    
     all_vocab = st.session_state.app_data["vocab"]
+    total_words = len(all_vocab)
+    
+    learned_count = len([w for w in all_vocab if w.get("level", 0) >= 1])
     mastered_count = len([w for w in all_vocab if w.get("level", 0) >= 5])
-    if all_vocab:
-        pct = mastered_count / len(all_vocab)
-        st.markdown(f"**Đã thuộc (Level 5+):** {int(pct*100)}% ({mastered_count}/{len(all_vocab)})")
-        st.progress(pct)
+    
+    if total_words > 0:
+        st.markdown(f"**Đã gieo mầm (Level 1+):** {int((learned_count/total_words)*100)}%")
+        st.progress(learned_count / total_words)
+        st.markdown(f"<p style='font-size: 0.8rem; color: #5a6b7c; text-align: right;'>{learned_count} / {total_words} từ đã học qua</p>", unsafe_allow_html=True)
+        
+        st.markdown(f"**Đã nở hoa (Level 5+):** {int((mastered_count/total_words)*100)}%")
+        st.progress(mastered_count / total_words)
+    
     st.write("---")
     if st.button("🏠 Bảng Điều Khiển", use_container_width=True): change_page("Trang Chủ"); st.rerun()
     if st.button("🏆 Ôn Tập Tự Do", use_container_width=True): change_page("Ôn Tập Tự Do"); st.rerun()
@@ -224,18 +225,20 @@ with st.sidebar:
 
 # 4.1 TRANG CHỦ
 if st.session_state.app_data["current_page"] == "Trang Chủ":
-    st.markdown("<h2 style='color: #00a28f;'>Mục Tiêu Hôm Nay</h2>", unsafe_allow_html=True)
+    st.markdown("<h2 style='color: #00a28f;'>Mục Tiêu & Lộ Trình</h2>", unsafe_allow_html=True)
     now = datetime.now()
     n_words = len([w for w in all_vocab if w.get("level", 0) == 0])
-    d_words = len([w for w in all_vocab if w.get("level", 0) > 0 and datetime.fromisoformat(w["next_review"]) <= now])
+    l_words = len([w for w in all_vocab if w.get("level", 0) >= 1 and w.get("level", 0) < 5])
     m_words = len([w for w in all_vocab if w.get("level", 0) >= 5])
+    
     st.markdown(f"""
     <div style='background-color: #ffffff; border-radius: 16px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 20px; border: 2px solid #e1e5e8; display: flex; justify-content: space-around; text-align: center;'>
-        <div><div style='font-size: 2.5rem; font-weight: 800; color: #00a28f;'>{n_words}</div><div style='font-weight: bold;'>🌱 Hạt Giống</div></div>
-        <div><div style='font-size: 2.5rem; font-weight: 800; color: #ffc800;'>{d_words}</div><div style='font-weight: bold;'>💧 Cần Tưới</div></div>
-        <div><div style='font-size: 2.5rem; font-weight: 800; color: #ff4b4b;'>{m_words}</div><div style='font-weight: bold;'>🌻 Đã Thuộc</div></div>
+        <div style="flex:1;"><div style='font-size: 2.2rem; font-weight: 800; color: #00a28f;'>{n_words}</div><div style='font-weight: bold;'>🌱 Hạt Giống</div><div style='font-size:0.7rem; color:#888;'>Level 0</div></div>
+        <div style="flex:1; border-left: 1px solid #eee; border-right: 1px solid #eee;"><div style='font-size: 2.2rem; font-weight: 800; color: #ffc800;'>{l_words}</div><div style='font-weight: bold;'>🌿 Mầm Xanh</div><div style='font-size:0.7rem; color:#888;'>Đã học 3 bước</div></div>
+        <div style="flex:1;"><div style='font-size: 2.2rem; font-weight: 800; color: #ff4b4b;'>{m_words}</div><div style='font-weight: bold;'>🌻 Hoa Nở</div><div style='font-size:0.7rem; color:#888;'>Đã thành thục</div></div>
     </div>
     """, unsafe_allow_html=True)
+    
     folders = sorted(set([w.get('folder', 'HSK Chung') for w in all_vocab]))
     for f in folders:
         with st.expander(f"📁 {f}", expanded=True):
@@ -249,20 +252,18 @@ if st.session_state.app_data["current_page"] == "Trang Chủ":
                     st.markdown(f"**{l}** ({len(l_vocab)} từ)")
                     if due > 0:
                         if st.button(f"Ôn {due} từ", key=f"b_{f}_{l}"): start_mixed_session(l_vocab)
-                    else: st.markdown("✅ Xong")
+                    else: st.markdown("✅ Hoàn thành")
 
 # 4.2 ÔN TẬP TỰ DO
 elif st.session_state.app_data["current_page"] == "Ôn Tập Tự Do":
     st.markdown("<h2 style='color: #00a28f;'>🏆 Ôn Tập Tự Do (Level 1+)</h2>", unsafe_allow_html=True)
     eligible_words = [w for w in all_vocab if w.get("level", 0) >= 1]
-    if not eligible_words:
-        st.warning("Bạn chưa có từ nào vượt qua giai đoạn Học từ mới. Hãy học trước nhé!")
+    if not eligible_words: st.warning("Bạn chưa có từ nào vượt qua giai đoạn Học từ mới. Hãy học trước nhé!")
     else:
         options = sorted(list(set([f"{w.get('folder', 'Chung')} > {w.get('lesson', 'Chung')}" for w in eligible_words])))
         sel = st.multiselect("📚 Chọn bài muốn ôn tập:", options, default=options)
         filtered = [w for w in eligible_words if f"{w.get('folder', 'Chung')} > {w.get('lesson', 'Chung')}" in sel]
         if filtered:
-            st.info(f"Đã chọn **{len(filtered)}** từ vựng.")
             if st.button("🚀 BẮT ĐẦU ÔN TẬP", type="primary"):
                 tasks = []
                 for w in filtered:
@@ -285,7 +286,7 @@ elif st.session_state.app_data["current_page"] == "Thêm Từ":
     if st.button("🌱 Trồng Vào Vườn", use_container_width=True):
         if v_in and f_in and l_in: add_new_words(v_in, f_in, l_in); change_page("Trang Chủ"); st.rerun()
 
-# 4.4 THỐNG KÊ (Quản lý thư mục)
+# 4.4 THỐNG KÊ (QUẢN LÝ THƯ MỤC VỚI GIAO DIỆN PHỤC HỒI)
 elif st.session_state.app_data["current_page"] == "Thống Kê":
     st.markdown(f"<h2 style='color: #00a28f;'>Thư Viện Từ Vựng ({len(all_vocab)} từ)</h2>", unsafe_allow_html=True)
     for f in sorted(set([w.get('folder', 'HSK Chung') for w in all_vocab])):
@@ -295,29 +296,42 @@ elif st.session_state.app_data["current_page"] == "Thống Kê":
             with st.expander(f"📄 {l} ({len([w for w in f_v if w.get('lesson') == l])} từ)"):
                 for i in [w for w in f_v if w.get('lesson') == l]:
                     t, icon, b = get_plant_status(i.get("level", 0), i.get("next_review", datetime.now().isoformat()))
+                    
+                    # PHỤC HỒI LẠI GIAO DIỆN XỊN XÒ BỊ MẤT Ở ĐÂY 👇
                     st.markdown(f"""
-                    <div style='background-color: white; border: 1px solid #e1e5e8; border-radius: 10px; margin-bottom: 8px; padding: 12px 15px; display: flex; justify-content: space-between; align-items: center;'>
+                    <div style='background-color: white; border: 1px solid #e1e5e8; border-radius: 12px; margin-bottom: 12px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.02);'>
                         <div>
-                            <span style='font-size: 1.3rem; font-weight: bold; color: #2b3b4c;'>{i['cn']}</span> 
-                            <span style='color: #ffc800; font-weight: bold; margin-left: 10px;'>{i.get('pinyin', '')}</span>
-                            <br><span style='color: #00a28f;'>{i['vn']}</span>
-                            {f"<div style='font-size: 0.85rem; color: #888; margin-top: 4px;'>💡 {i.get('note', '')}</div>" if i.get('note') else ""}
+                            <div style='display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px;'>
+                                <span style='font-size: 1.5rem; font-weight: bold; color: #2b3b4c;'>{i['cn']}</span>
+                                <span style='font-size: 1.1rem; font-weight: bold; color: #ffc800;'>{i.get('pinyin', '')}</span>
+                            </div>
+                            <div style='font-size: 1.1rem; color: #00a28f; margin-bottom: 6px;'>{i['vn']}</div>
+                            {f"<div style='font-size: 0.9rem; color: #7a8b9a;'><span style='color:#ffc800'>💡</span> {i.get('note', '')}</div>" if i.get('note') else ""}
                         </div>
-                        <div style='display: flex; flex-direction: column; align-items: flex-end; gap: 5px;'>
-                            <span style='font-size: 1.2rem;'>{icon}</span><span class='badge-{b}'>{t}</span>
+                        <div style='display: flex; flex-direction: column; align-items: flex-end; gap: 8px;'>
+                            <div style='font-size: 1.1rem; font-weight: bold; color: #2b3b4c;'>{icon}</div>
+                            <span class='badge-{b}' style='text-align: center;'>{t}</span>
                         </div>
                     </div>
                     """, unsafe_allow_html=True)
 
 # 4.5 CÀI ĐẶT
 elif st.session_state.app_data["current_page"] == "Cài Đặt":
-    st.markdown("<h2 style='color: #00a28f;'>⚙️ Cài Đặt</h2>", unsafe_allow_html=True)
+    st.markdown("<h2 style='color: #00a28f;'>⚙️ Cài Đặt & Đồng Bộ</h2>", unsafe_allow_html=True)
+    col_exp, col_imp = st.columns(2)
+    with col_exp:
+        st.write("1. Xuất dữ liệu ra file:")
+        st.download_button("📥 TẢI FILE (.JSON)", json.dumps(st.session_state.app_data, ensure_ascii=False, indent=4), file_name="hsk_backup.json", mime="application/json", use_container_width=True)
+    with col_imp:
+        st.write("2. Nhập từ file có sẵn:")
+        up = st.file_uploader("Chọn file .json", type="json")
+        if up:
+            if st.button("📤 KHÔI PHỤC", use_container_width=True):
+                st.session_state.app_data = json.load(up); save_data(st.session_state.app_data); st.rerun()
+    st.write("---")
     words = st.multiselect("Xóa từ:", options=[item['cn'] for item in all_vocab])
     if st.button("Xóa từ đã chọn"):
         if words: st.session_state.app_data["vocab"] = [i for i in all_vocab if i['cn'] not in words]; save_data(st.session_state.app_data); st.rerun()
-    st.write("---")
-    if st.checkbox("Xóa sạch dữ liệu") and st.button("💣 RESET TẤT CẢ", type="primary"):
-        st.session_state.app_data["vocab"] = []; save_data(st.session_state.app_data); st.rerun()
 
 # 4.6 MÀN HÌNH ĐANG HỌC
 elif st.session_state.app_data["current_page"] == "Đang Học":
@@ -328,29 +342,26 @@ elif st.session_state.app_data["current_page"] == "Đang Học":
         if curr < total:
             task = gs["current_tasks"][curr]
             v_ref = next((i for i in all_vocab if i["cn"] == task["cn"]), None)
-            
-            # HIỂN THỊ ĐÁP ÁN (Kèm Mẹo nhớ)
             if gs["show_answer"]:
                 st.markdown(f"<div style='background-color:#fff;border:2px solid #e1e5e8;border-radius:12px;padding:20px;margin-bottom:15px;text-align:center;font-size:1.2rem;'>{gs['feedback_html']}</div>", unsafe_allow_html=True)
-                if v_ref.get("note"):
-                    st.markdown(f"<div style='background-color: #fffde7; border-left: 4px solid #ffc800; padding: 15px; border-radius: 8px; margin-bottom: 20px; color: #2b3b4c;'>💡 <b>Mẹo nhớ:</b> {v_ref['note']}</div>", unsafe_allow_html=True)
-                
+                if v_ref.get("note"): st.markdown(f"<div style='background-color: #fffde7; border-left: 4px solid #ffc800; padding: 15px; border-radius: 8px; margin-bottom: 20px; color: #2b3b4c;'>💡 <b>Mẹo nhớ:</b> {v_ref['note']}</div>", unsafe_allow_html=True)
                 if st.button("TIẾP TỤC ➡️", type="primary", use_container_width=True):
                     gs["show_answer"] = False; gs["current_index"] += 1
                     if gs["current_index"] >= len(gs["current_tasks"]): gs["current_round"] = 4
                     save_current_state(); st.rerun()
-            
-            # CÂU HỎI
             else:
                 tt = task["task_type"]
                 if tt == "flashcard":
+                    note_html = ""
+                    if v_ref.get('note'):
+                        note_html = f"<div style='background-color: #e8f5e9; padding: 10px; border-radius: 8px; margin-top: 15px; color: #00a28f; font-style: italic;'>💡 Mẹo nhớ: {v_ref['note']}</div>"
                     st.markdown("<div style='text-align:center; margin-bottom: 10px;'><span class='badge-ready-learn'>HỌC TỪ MỚI</span></div>", unsafe_allow_html=True)
                     st.markdown(f"""
                     <div style='background-color:white; border:3px solid #00a28f; border-radius:16px; padding:30px 20px; text-align:center; margin-bottom:20px; box-shadow:0 4px 12px rgba(0,0,0,0.05);'>
                         <h1 style='font-size: 5rem; color: #2b3b4c !important; margin-bottom: 0;'>{v_ref['cn']}</h1>
                         <div style='font-size: 1.8rem; color: #ffc800; margin-bottom: 10px; font-weight: bold;'>{v_ref.get('pinyin', '')}</div>
                         <h3 style='color: #5a6b7c !important;'>Nghĩa là: <span style='color: #00a28f;'>{v_ref['vn']}</span></h3>
-                        {f"<div style='background-color: #e8f5e9; padding: 10px; border-radius: 8px; margin-top: 15px; color: #00a28f; font-style: italic;'>💡 Mẹo nhớ: {v_ref['note']}</div>" if v_ref.get('note') else ""}
+                        {note_html}
                     </div>
                     """, unsafe_allow_html=True)
                     if st.button("MÌNH ĐÃ NHỚ! 🧠", type="primary"):
@@ -360,14 +371,11 @@ elif st.session_state.app_data["current_page"] == "Đang Học":
                         new_t = [t1, t2, t3]; random.shuffle(new_t)
                         gs["current_tasks"] = gs["current_tasks"][:curr+1] + new_t + gs["current_tasks"][curr+1:]
                         gs["current_index"] += 1; save_current_state(); st.rerun()
-                
                 elif "mc" in tt:
                     tag = "<span class='badge-ready-learn'>KIỂM TRA TỪ MỚI</span>" if tt.startswith("learn") else "<span class='badge-ready-review'>ÔN TẬP</span>"
                     st.markdown(f"<div style='text-align:center; margin-bottom: 10px;'>{tag}</div>", unsafe_allow_html=True)
-                    
                     q = f"Nghĩa của <span style='font-size:2.5rem; color:#00a28f;'>{v_ref['cn']}</span> là gì?" if "vn" in tt else f"Chữ Hán của <span style='color:#00a28f;'>'{v_ref['vn']}'</span> là gì?"
                     st.markdown(f"<h3 style='text-align:center; margin-bottom:20px;'>{q}</h3>", unsafe_allow_html=True)
-                    
                     for c in task["choices"]:
                         st.markdown('<div class="mc-btn">', unsafe_allow_html=True)
                         if st.button(c, key=f"mc_{curr}_{c}", use_container_width=True): evaluate_answer(c, task, v_ref); st.rerun()
@@ -381,7 +389,6 @@ elif st.session_state.app_data["current_page"] == "Đang Học":
                         if st.form_submit_button("KIỂM TRA"): 
                             if ans: evaluate_answer(ans, task, v_ref); st.rerun()
                             else: st.warning("Chưa nhập đáp án!")
-                            
     elif gs["current_round"] >= 4:
         st.markdown("<h2 style='text-align:center;color:#00a28f;margin-top:50px;'>🎉 XONG RỒI! 🎉</h2>", unsafe_allow_html=True); st.balloons()
         if st.button("🔙 VỀ TRANG CHỦ", use_container_width=True):
